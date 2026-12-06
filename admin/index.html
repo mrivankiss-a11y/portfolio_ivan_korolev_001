@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Управление портфолио Ивана Королёва</title>
+</head>
+<body>
+  <noscript>Для работы админки включите JavaScript.</noscript>
+  <script>
+    const worksRoute = '#/collections/portfolio';
+    const oldWorksEditor = worksRoute + '/entries/works';
+    if (location.hash.split('?')[0] === oldWorksEditor) {
+      history.replaceState(history.state, '', worksRoute);
+    }
+    window.addEventListener('hashchange', () => {
+      if (location.hash.split('?')[0] === oldWorksEditor) location.replace(worksRoute);
+    });
+
+    // Sveltia saves the view once its toolbar button is selected.
+    const worksView = new MutationObserver(() => {
+      if (location.hash.split('?')[0] !== worksRoute) return;
+      const gridButton = Array.from(document.querySelectorAll('button[role="radio"][aria-checked]'))
+        .find(button => button.textContent.trim() === 'grid_view');
+      if (!gridButton || gridButton.getAttribute('aria-disabled') === 'true') return;
+      worksView.disconnect();
+      if (gridButton.getAttribute('aria-checked') === 'false') gridButton.click();
+    });
+    worksView.observe(document.body, { childList: true, subtree: true });
+
+    // Use Sveltia’s own Add button so the category is saved together with the clip.
+    const categoryField = '[data-field-type="relation"][data-key-path="category"]';
+    const categoryMenu = new MutationObserver(() => {
+      const trigger = document.querySelector(categoryField + ' > header button[aria-haspopup="menu"][aria-expanded="true"]');
+      if (!trigger) return;
+
+      const field = trigger.closest(categoryField);
+      const add = Array.from(field.querySelectorAll('.actions button[aria-haspopup="dialog"]')).find((button) =>
+        button.querySelector('[aria-hidden="true"]')?.textContent.trim() === 'add'
+      );
+      if (!add || add.disabled || add.getAttribute('aria-disabled') === 'true') return;
+
+      const menu = Array.from(document.querySelectorAll('dialog[open] [role="menu"]')).at(-1);
+      const template = menu?.querySelector('[role="menuitem"]')?.parentElement;
+      if (!template || menu.querySelector('[data-add-category]')) return;
+
+      const item = template.cloneNode(true);
+      const action = item.querySelector('[role="menuitem"]');
+      const label = item.querySelector('.label');
+      if (!label) return;
+      item.setAttribute('data-add-category', '');
+      action.disabled = false;
+      action.setAttribute('aria-disabled', 'false');
+      action.setAttribute('aria-haspopup', 'dialog');
+      label.textContent = 'Добавить категорию';
+      action.addEventListener('click', () => {
+        menu.closest('dialog').close();
+        requestAnimationFrame(() => add.click());
+      });
+      menu.prepend(item);
+    });
+    categoryMenu.observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['aria-expanded', 'open']
+    });
+  </script>
+  <script src="https://unpkg.com/@sveltia/cms@5.4.0/dist/sveltia-cms.js"></script>
+</body>
+</html>

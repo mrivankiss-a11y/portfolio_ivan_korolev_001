@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Девять лет в монтаже: подкасты, интервью, видео для YouTube.">
+<meta name="theme-color" content="#a50013">
+<meta name="robots" content="noindex, nofollow">
+<title>Иван Королёв — видеомонтажёр</title>
+<style>
+
+:root{
+ --bg:#101112;--surface:#1b1d1f;--surface-2:#222528;--border:#36393d;
+ --text:#eeeef0;--muted:#bdc1c7;--accent:#dddddf;--blue:#4198ff;--selection:#086bd8;
+ --font-sans:"Inter","Segoe UI",Arial,sans-serif;--font-mono:"Consolas",monospace;
+ --fmt-show-fill:#9d3246;--fmt-show-strip:#762636;--fmt-video-podcast-fill:#99502e;--fmt-video-podcast-strip:#713d26;
+ --fmt-essay-fill:#604799;--fmt-essay-strip:#493575;--fmt-doc-fill:#216c71;--fmt-doc-strip:#195358;
+ --fmt-vlog-fill:#3e6385;--fmt-shorts-fill:#893783;--fmt-podcast-fill:#327044;--fmt-podcast-strip:#255735;
+ font-family:var(--font-sans);color:var(--text);background:var(--bg);color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;text-shadow:none;box-shadow:none}
+html,body{width:100%;height:100%;overflow:hidden}
+body{height:100dvh;display:grid;grid-template-rows:58px minmax(0,1fr);padding:0 12px 10px;gap:0;font-size:16px}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+.skip-link{position:fixed;top:-100px;left:16px;z-index:20;background:var(--selection);color:#fff;padding:12px}
+.skip-link:focus{top:4px}
+.app-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-width:0}
+.project-name{font:12px var(--font-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.project-name b{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:10px;border:1px solid #70618f;border-radius:5px;color:#d3c5ff;background:#292333;font:700 13px var(--font-sans)}
+.workspace-tabs{display:flex;height:100%;gap:26px;align-items:stretch}
+.workspace-tabs button{position:relative;color:var(--muted);font-size:14px;font-weight:600;padding:0 2px}
+.workspace-tabs button[aria-selected=true]{color:#fff}
+.workspace-tabs button[aria-selected=true]::after{content:"";position:absolute;bottom:9px;left:0;right:0;height:2px;background:var(--blue)}
+.lang-switch{justify-self:end;display:flex;gap:4px;font:600 14px var(--font-sans)}
+.lang-switch button{min-height:40px;min-width:34px;padding:8px;color:var(--muted);border-radius:3px}
+.lang-switch button[aria-pressed=true]{color:#fff;background:var(--selection)}
+.lang-switch span{align-self:center;color:#62666c}
+main{min-height:0;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#757b84 transparent}
+body[data-workspace="work"] main{
+  display:grid;grid-template-columns:minmax(270px,34%) minmax(0,1fr);
+  grid-template-rows:minmax(min-content,1fr) max-content;gap:8px
+}
+.panel{min-width:0;min-height:0;border:1px solid #303337;background:var(--surface);border-radius:6px;overflow:hidden}
+.panel-heading{
+  min-height:32px;flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;
+  border-bottom:1px solid #2e3135;font:500 13px/1.3 var(--font-sans);color:#a9afb7
+}
+.panel-heading .panel-active{color:var(--text);font:inherit}
+.panel-heading .panel-mark{flex:none;width:7px;height:7px;background:#b6a24d;border-radius:1px}
+.project-panel,.monitor-section,.timeline-section{display:flex;flex-direction:column}
+.project-content{padding:clamp(14px,2vw,28px);display:flex;flex-direction:column;gap:12px;flex:1}
+.role{font:600 12px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.name{font-size:clamp(29px,2.7vw,44px);line-height:1.06;letter-spacing:-.045em;font-weight:650;margin-top:7px}
+.tagline,.about-copy{font-size:14px;line-height:1.5;color:var(--muted)}
+.about-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.btn-primary,.btn-outline{border:1px solid #44484e;border-radius:4px;padding:8px 10px;font-size:13px;font-weight:600}
+.btn-primary{background:var(--selection);border-color:var(--selection);color:#fff}
+.btn-primary:hover{background:#0876ed;border-color:#0876ed}
+.btn-outline:hover{background:#303337}
+.about-actions :is(.btn-primary,.btn-outline){line-height:1.25}
+
+.monitor{display:flex;flex-direction:column;flex:1;padding:10px 12px;gap:8px}
+.monitor-screen-wrap{container-type:size;display:grid;place-items:center;flex:1;min-height:clamp(210px,36dvh,520px)}
+.monitor-screen{position:relative;width:min(100cqw,177.777cqh);aspect-ratio:16/9;overflow:hidden;background:#0b0c0d var(--monitor-poster,none) center/contain no-repeat}
+.monitor-screen iframe,.monitor-screen video,.monitor-screen .loading-cover{
+  position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:contain
+}
+.monitor-screen .loading-cover{pointer-events:none}
+.monitor-screen-wrap.vertical .monitor-screen{
+  background:#73706b url("media/shorts-paper-texture.jpg") center/cover no-repeat;
+  background-blend-mode:multiply
+}
+.monitor-screen-wrap.vertical .monitor-screen::before{
+  content:"";position:absolute;inset:0 auto 0 50%;height:100%;aspect-ratio:9/16;
+  transform:translateX(-50%);pointer-events:none;
+  background:#0b0c0d var(--monitor-poster,none) center/contain no-repeat
+}
+.monitor-screen-wrap.vertical iframe,.monitor-screen-wrap.vertical video,.monitor-screen-wrap.vertical .loading-cover{
+  width:auto;height:100%;aspect-ratio:9/16;left:50%;right:auto;transform:translateX(-50%)
+}
+.monitor-play,.intro-control{position:absolute;inset:0;display:grid;place-items:center}
+.monitor-play span,.intro-control span{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#eeeeef;color:#1b1d1f;font-size:19px
+}
+.monitor-play span,.intro-control:not([data-playing]) span{padding-left:2px}
+.intro-control[data-playing]{inset:auto 10px 10px auto}
+.intro-control[data-playing] span{width:40px;height:40px;border-radius:4px;background:#17191de8;color:#fff}
+.monitor-play:focus-visible,.intro-control:focus-visible{outline-offset:-3px}
+.monitor-play:hover span,.intro-control:not([data-playing]):hover span{background:#fff}
+.monitor-status,.monitor-audio{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:12px;gap:8px}
+.monitor-audio .btn-outline{display:inline-block;background:var(--surface)}
+.monitor-screen-wrap.vertical .monitor-audio:has(>a){align-content:end;padding:clamp(8px,2vh,20px)}
+.monitor-audio .btn-outline:hover{background:#303337}
+.monitor-audio audio{max-width:100%}
+.monitor-screen:has(.podcast-preview){container-type:size}
+.podcast-preview{
+  --podcast-padding:clamp(12px,4cqw,36px);
+  position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,340px);
+  place-content:center;align-items:center;gap:clamp(14px,4cqw,40px);padding:var(--podcast-padding);
+  background:#18251d;background:color-mix(in srgb,var(--podcast-color,var(--fmt-podcast-fill)) 24%,#121516)
+}
+.podcast-art{
+  display:grid;place-items:center;
+  width:min(40cqw,290px,calc(100cqh - var(--podcast-padding) - var(--podcast-padding)));
+  aspect-ratio:1;overflow:hidden;border-radius:5px;background:#101714;color:#bdc1c7
+}
+.podcast-art:not(:has(img))::before{content:'♪';font-size:44px}
+.podcast-art img{width:100%;height:100%;object-fit:contain}
+.podcast-info{display:grid;justify-items:start;gap:14px}
+.podcast-info h2{font-size:clamp(18px,4cqw,30px);line-height:1.15;overflow-wrap:anywhere}
+.podcast-info audio{width:100%;max-width:300px}
+.podcast-info .btn-outline{background:var(--surface)}
+.podcast-info .btn-outline:hover{background:#303337}
+.monitor:has(.podcast-preview) .monitor-title{display:none}
+.monitor-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;align-items:baseline}
+.monitor-badge{font:600 11px var(--font-sans);text-transform:uppercase;padding:4px 6px;border-radius:2px}
+.monitor-title{font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.monitor-note{grid-column:2;font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.monitor-note:empty,.monitor-badge:empty{display:none}
+.monitor-info:has(.monitor-badge:empty){grid-template-columns:minmax(0,1fr)}
+.monitor-info:has(.monitor-badge:empty) .monitor-note{grid-column:1}
+
+.timeline-section{grid-column:1/-1;--track-label-width:172px;--clip-unit:151px}
+.timeline-heading{justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
+.timeline-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.monitor-hint{font-size:12px;color:#a9afb7}
+.timeline-reset{color:var(--text);border:1px solid #44484e;border-radius:4px;padding:5px 8px;min-height:28px}
+.timeline-reset:disabled{color:#a9afb7;cursor:default}
+.timeline-reset:not(:disabled):hover{background:#303337}
+.timeline-section>.wrap{
+  flex:none;overflow-x:auto;overscroll-behavior-x:contain;padding:5px 10px 8px;
+  scroll-padding-inline-start:calc(var(--track-label-width) + 6px);
+  scrollbar-width:thin;scrollbar-color:#757b84 transparent
+}
+.timeline-section>.wrap:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.timeline-content{width:max-content;min-width:100%}
+.ruler,.ruler-bar-row{display:flex;align-items:center}
+.ruler{height:16px}
+.ruler-spacer,.track-label{flex:0 0 var(--track-label-width)}
+.ruler-ticks{flex:1;display:flex;justify-content:space-between;padding-inline:4px;font:11px var(--font-mono);color:#a9afb7}
+.ruler-bar-row{height:4px}
+.ruler-bar{flex:1;border-bottom:1px dashed #3b3e44}
+.track{display:flex;min-height:56px;border-top:1px solid #2a2d31}
+.track-label{
+  position:sticky;left:0;z-index:3;background:var(--surface);
+  display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 8px 4px 0
+}
+.tk{font:600 11px var(--font-mono);color:#a9afb7}
+.sub{font:650 15px/1.3 var(--font-sans);color:var(--text);overflow-wrap:anywhere}
+.track-rail{display:flex;flex:1;gap:6px;padding:4px}
+.clip{position:relative;flex:none;width:var(--clip-width,192px);display:flex;flex-direction:column;border-radius:3px}
+.clip-btn{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;border-radius:3px}
+.clip-btn:hover{outline:1px solid #eee;outline-offset:-1px}
+.clip.selected{outline:2px solid #eeeeef;outline-offset:0}
+.clip.selected::before{content:"";position:absolute;inset:-3px auto -3px 5px;width:2px;background:var(--blue);z-index:2;pointer-events:none}
+.clip-body{flex:1;width:100%;padding:5px 11px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-radius:3px}
+.clip-short-title{font-size:14px;line-height:1.25;font-weight:650;color:var(--category-foreground,#fff);overflow-wrap:anywhere}
+.clip-note{font-size:12px;line-height:1.25;color:var(--category-foreground,#f0edf0);overflow-wrap:anywhere}
+.timeline-status{padding:12px;color:var(--muted)}
+.timeline-status a{color:var(--blue);text-decoration:underline}
+.fmt-show .clip-body{background:var(--category-color,var(--fmt-show-fill))}
+.fmt-video-podcast .clip-body{background:var(--category-color,var(--fmt-video-podcast-fill))}
+.fmt-essay .clip-body{background:var(--category-color,var(--fmt-essay-fill))}
+.fmt-vlog .clip-body{background:var(--category-color,var(--fmt-vlog-fill))}
+.fmt-doc .clip-body{background:var(--category-color,var(--fmt-doc-fill))}
+.fmt-podcast .clip-body{background:var(--category-color,var(--fmt-podcast-fill))}
+.shorts .clip-body{background:var(--category-color,var(--fmt-shorts-fill))}
+.media-dialog{margin:auto;max-width:440px;width:calc(100% - 32px);color:var(--text);background:#24262a;border:1px solid #606267;border-radius:8px;padding:26px;max-height:calc(100dvh - 32px);overflow:auto}
+.media-dialog::backdrop{background:#000a}.dialog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;color:var(--muted);font-size:13px}
+.dialog-close{padding:5px}.media-dialog h2{font-size:24px;margin-bottom:14px}.media-dialog p{line-height:1.6}
+
+
+/* Text uses the UI font. Track IDs and the ruler use monospaced figures. */
+.workspace-tabs button{min-height:44px}
+body{grid-template-rows:48px minmax(0,1fr);padding-bottom:8px}
+body[data-workspace="contact"] main{display:block}
+.copy-notice{
+  position:fixed;bottom:22px;right:22px;z-index:30;max-width:min(420px,calc(100vw - 32px));
+  padding:12px 18px;border:1px solid #4e647e;border-radius:4px;background:#202832;color:#fff;font-size:14px;line-height:1.45
+}
+/* V1 currently totals 10.5 duration units. Fit it on desktops down to its readable minimum. */
+@media(min-width:701px){
+  #track-v1{--clip-unit:clamp(96px,calc((100vw - var(--track-label-width) - 92px) / 10.5),151px)}
+}
+@media(max-width:950px){
+  .app-header{gap:10px}
+  .workspace-tabs{gap:16px}
+  body[data-workspace="work"] main{grid-template-columns:minmax(220px,34%) minmax(0,1fr)}
+  .timeline-section{--track-label-width:142px}
+}
+@media(min-width:701px) and (min-height:501px) and (max-height:800px){
+  .project-content{padding:8px clamp(10px,2vw,20px);gap:6px}
+  .monitor{padding-block:7px;gap:6px}
+  .monitor-screen-wrap{min-height:clamp(132px,calc(100dvh - 480px),210px)}
+  .track{min-height:49px}
+  .track-rail{padding-block:2px}
+  .clip-body{padding-block:3px}
+  .clip-short-title,.clip-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(min-width:960px) and (min-height:501px) and (max-height:640px){
+  body[data-workspace="work"] main{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+  .about-actions{gap:5px}
+}
+@media(max-width:700px){
+  body{padding-inline:6px}
+  .app-header{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  .project-name{font-size:0}
+  .project-name b{margin:0}
+  .workspace-tabs{justify-content:center;gap:10px}
+  .lang-switch{gap:2px}
+  .lang-switch button{min-width:32px;padding:8px 5px}
+  body[data-workspace="work"] main{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,max-content);gap:6px}
+  .project-panel>.panel-heading,.about-actions{display:none}
+  .project-content{padding:12px;gap:8px}
+  .monitor{padding:7px}
+  .monitor-screen-wrap{container-type:normal;min-height:0}
+  .monitor-screen{width:min(100%,640px)}
+  .monitor-screen:has(.podcast-preview){container-type:inline-size;aspect-ratio:auto}
+  .podcast-preview{position:static;grid-template-columns:minmax(0,1fr);justify-items:center;padding:14px}
+  .podcast-art{width:min(58cqw,200px)}
+  .podcast-info{justify-items:center;text-align:center}
+  .monitor:has(.podcast-preview) .monitor-badge,.monitor:has(.podcast-preview) .monitor-note{grid-row:1}
+  .monitor-title{grid-column:1/-1;grid-row:1}
+  .monitor-badge{grid-column:1;grid-row:2}
+  .monitor-note{grid-column:2;grid-row:2}
+  .timeline-section{--track-label-width:116px;--clip-unit:140px}
+  .timeline-section>.wrap{padding-inline:6px}
+  .copy-notice{bottom:16px;right:16px}
+}
+@media(max-width:360px){
+  .project-name{display:none}
+  .app-header{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .workspace-tabs{justify-content:flex-start}
+}
+@media(max-height:500px) and (min-width:701px){
+  .monitor-screen-wrap{min-height:215px}
+}
+@media(max-height:500px) and (max-width:700px) and (orientation:landscape){
+  .monitor-screen{width:min(100%,440px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .workspace-tabs button,.btn-outline,.clip-btn{transition:background .15s,color .15s}
+}
+
+/* Reviews and contacts share the same editing workspace. */
+.feedback-workspace{
+  min-width:0;min-height:100%;display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  grid-template-rows:minmax(min-content,1.45fr) minmax(min-content,1fr);gap:8px;
+}
+.feedback-contact-panel{grid-column:1/-1}
+.feedback-workspace .panel{display:flex;flex-direction:column}
+.feedback-workspace .panel-heading h2{font:inherit;color:var(--text)}
+.feedback-preview{
+  background:#141619;flex:1;margin:9px;
+  display:grid;align-items:center;padding:clamp(16px,3vw,48px);
+}
+.review-card{
+  display:grid;justify-items:start;gap:14px;width:100%;max-width:560px;
+  margin-inline:auto;
+}
+.review-card h3{font-size:clamp(18px,2vw,26px);line-height:1.2}
+.review-quote{font-size:clamp(17px,1.6vw,23px);line-height:1.5}
+.review-name{font-size:14px;font-weight:600}
+.review-role,.review-link{font-size:13px;line-height:1.4;color:var(--muted)}
+.review-link{display:block;width:fit-content;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+.review-link:hover{color:#fff}
+.feedback-media-panel{container-type:inline-size}
+.review-files{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;align-content:start;gap:8px;padding:10px;
+}
+.review-file{
+  display:grid;align-content:start;gap:6px;text-align:left;min-width:0;
+  padding:8px;border-radius:4px;border:1px solid #41464d;background:var(--surface-2);
+}
+.review-file:hover{border-color:#87929f}
+.review-file[aria-pressed=true]{background:#223450;border-color:#68aaff}
+.review-file:focus-visible{outline-offset:2px}
+.review-file strong{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.review-file small{font-size:12px;line-height:1.2;color:var(--muted);overflow-wrap:anywhere}
+.review-cover{
+  --cover-color:#ffd2a6;--cover-bg:#503426;--cover-edge:#a27254;
+  display:grid;place-items:center;justify-self:start;
+  color:var(--cover-color);background:var(--cover-bg);border:1px solid var(--cover-edge);border-radius:5px;
+}
+[data-review-color=violet] .review-cover{--cover-color:#dbd0ff;--cover-bg:#40315c;--cover-edge:#8a76af}
+[data-review-color=teal] .review-cover{--cover-color:#baf0e8;--cover-bg:#234a47;--cover-edge:#609a92}
+[data-review-color=blue] .review-cover{--cover-color:#c7e0ff;--cover-bg:#233c5b;--cover-edge:#628ab7}
+.review-cover img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;border-radius:inherit}
+.review-file .review-cover{width:100%;height:clamp(34px,8dvh,90px);font-size:clamp(20px,2.9vw,34px)}
+.review-card .review-cover{width:94px;height:94px;font-size:49px}
+.podcast-icon{
+  display:block;position:relative;width:.35em;height:.58em;
+  border:.048em solid currentColor;border-radius:.2em;transform:translateY(-.12em);
+}
+.podcast-icon::before{
+  content:"";position:absolute;left:50%;bottom:-.17em;transform:translateX(-50%);
+  width:.64em;height:.4em;border:.048em solid currentColor;border-top:0;border-radius:0 0 .35em .35em;
+}
+.podcast-icon::after{
+  content:"";position:absolute;left:50%;bottom:-.32em;transform:translateX(-50%);width:.27em;height:.16em;
+  background:currentColor;clip-path:polygon(42% 0,58% 0,58% 74%,100% 74%,100% 100%,0 100%,0 74%,42% 74%);
+}
+.compact-contact-toggle{display:none}
+.feedback-contacts-body{
+  flex:1;width:100%;max-width:1024px;margin-inline:auto;
+  padding:clamp(16px,3vw,44px);display:grid;align-content:center;gap:12px 28px;
+  grid-template-columns:minmax(0,1fr) auto;align-items:center;
+}
+.feedback-contacts-body>p{grid-column:1/-1}
+.feedback-contacts-body .feedback-email{max-width:520px;font-size:clamp(16px,1.6vw,23px);padding:11px 13px}
+.feedback-contacts-body p{font-size:16px;line-height:1.4;color:var(--muted)}
+.feedback-email{
+  width:100%;padding:7px 8px;border:1px solid #4a4d53;border-radius:4px;text-align:left;
+  overflow-wrap:anywhere;font-size:14px;color:var(--text);background:var(--surface-2);cursor:copy;user-select:text;
+}
+.feedback-email:hover{border-color:#87929f}
+.contact-secondary{display:flex;gap:6px;flex-wrap:wrap}
+.contact-secondary .btn-outline{padding:10px 12px}
+.contact-secondary [data-info=resume]{border-color:var(--selection);background:#172638}
+.contact-secondary [data-info=resume]:hover{background:#203952}
+@media(max-width:700px) and (orientation:portrait){
+  .feedback-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,1fr) auto auto;gap:6px}
+  .feedback-preview{margin:5px;padding:10px}
+  .review-card{gap:8px}
+  .review-card .review-cover{width:58px;height:58px;font-size:32px}
+  .review-files{grid-template-columns:repeat(4,minmax(0,1fr));padding:7px;gap:5px}
+  .review-file{padding:5px;gap:4px}
+  .review-file strong{font-size:12px}
+  .review-file small{font-size:11px}
+  .feedback-contacts-body{grid-template-columns:minmax(0,1fr);padding:7px;gap:6px}
+  .feedback-contacts-body p{font-size:13px}
+  .feedback-contacts-body .feedback-email{font-size:14px;padding:7px 8px}
+  .contact-secondary .btn-outline{padding:7px 9px}
+}
+@media(max-height:800px){
+  .feedback-preview{padding:10px}
+  .review-card{
+    grid-template-columns:auto minmax(0,1fr);align-items:start;gap:6px 10px;
+  }
+  .review-card .review-cover{grid-row:span 3;width:50px;height:50px;font-size:29px}
+  .review-card h3{font-size:16px}
+  .review-quote{font-size:15px;line-height:1.4}
+  .review-name{font-size:13px}
+  .review-role,.review-link{font-size:12px}
+}
+@media(min-width:701px){
+  .feedback-workspace{
+    grid-template-columns:minmax(0,1fr) clamp(190px,27%,440px);
+    grid-template-rows:minmax(min-content,1fr) auto;
+  }
+  .feedback-preview{padding:clamp(12px,2.2vw,32px)}
+  .review-card{
+    grid-template-columns:auto minmax(0,1fr);align-items:start;
+    gap:clamp(8px,1.4dvh,14px) clamp(12px,2vw,24px);max-width:920px;
+  }
+  .review-card .review-cover{
+    grid-row:span 3;width:clamp(52px,8dvh,94px);height:auto;aspect-ratio:1;
+  }
+  .review-card h3,.review-card blockquote,.review-card>div{grid-column:2}
+  .review-file .review-cover{height:clamp(46px,10dvh,126px)}
+  @container(max-width:230px){
+    .review-files{grid-template-columns:minmax(0,1fr)}
+    .review-file .review-cover{height:clamp(46px,9dvh,86px)}
+  }
+  .feedback-contacts-body{padding-block:clamp(12px,2.5dvh,24px);gap:8px 20px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .feedback-workspace{grid-template-rows:minmax(min-content,1fr) auto}
+  .feedback-workspace .panel-heading{height:27px;min-height:0;padding:4px 9px}
+  .feedback-preview{margin:3px;padding:4px 6px}
+  .review-card{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 8px}
+  .review-card .review-cover{grid-row:auto;width:26px;height:26px;font-size:20px}
+  .review-card h3{grid-column:2}
+  .review-card blockquote,.review-card>div{grid-column:1/-1}
+  .review-quote{font-size:13px;line-height:1.25}
+  .review-card .review-name,.review-card .review-role{display:inline}
+  .review-link{margin-top:0}
+  .review-files{grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;gap:4px}
+  .review-file{padding:4px;gap:3px}
+  .review-file .review-cover{height:26px;font-size:17px}
+  .review-file strong,.review-file small{font-size:11px}
+  .feedback-contacts-body{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:5px 9px;gap:4px 10px;
+  }
+  .feedback-contacts-body p{font-size:12px;line-height:1.25}
+  .feedback-contacts-body .feedback-email{padding:4px 6px;font-size:13px}
+  .contact-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:4px}
+  .contact-secondary .btn-outline{padding:4px 2px;font-size:11px;line-height:1.2;text-align:center}
+}
+@media(max-width:360px) and (orientation:portrait){
+  .feedback-workspace .panel-heading{height:25px;min-height:0;padding:3px 8px}
+  .feedback-preview{padding:7px}
+  .review-card{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px 8px}
+  .review-card .review-cover{grid-row:auto;width:35px;height:35px;font-size:23px}
+  .review-card h3{font-size:16px}
+  .review-card blockquote,.review-card>div{grid-column:1/-1}
+  .review-card .review-name{display:inline}
+  .review-card .review-role{display:inline}
+  .review-card .review-link{display:block;width:fit-content;margin-top:2px}
+  .review-quote{font-size:13px;line-height:1.35}
+  .review-files{padding:5px;gap:4px}
+  .review-file{padding:4px;gap:3px}
+  .review-file .review-cover{height:24px;font-size:16px}
+  .review-file strong,.review-file small{font-size:11px}
+  .feedback-contacts-body{padding:5px;gap:5px}
+  .feedback-contacts-body p{font-size:12px;line-height:1.25}
+  .feedback-contacts-body .feedback-email{padding:4px 6px;font-size:13px}
+  .contact-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:4px}
+  .contact-secondary .btn-outline{padding:4px 2px;font-size:11px;line-height:1.25;text-align:center}
+}
+@media(max-width:280px) and (max-height:480px) and (orientation:portrait){
+  .feedback-preview{margin:3px;padding:5px}
+  .review-card{row-gap:4px}
+  .review-card .review-cover{width:30px;height:30px;font-size:21px}
+  .review-file .review-cover{height:19px;font-size:14px}
+  .review-file small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:350px) and (max-height:550px) and (orientation:portrait){
+  .feedback-contact-panel .panel-heading{justify-content:space-between;height:36px}
+  .compact-contact-toggle{display:grid;place-items:center;width:36px;height:32px}
+  .compact-contact-toggle span{width:8px;height:8px;border:solid currentColor;border-width:2px 0 0 2px;transform:translateY(2px) rotate(45deg)}
+  .compact-contact-toggle[aria-expanded=true] span{transform:translateY(-2px) rotate(225deg)}
+  .feedback-contacts-body{display:none}
+  .feedback-contact-panel:has(.compact-contact-toggle[aria-expanded=true]) .feedback-contacts-body{
+    display:grid;padding:9px;
+  }
+}
+</style>
+</head>
+<body data-workspace="work">
+<a class="skip-link" href="#portfolio" data-ru="Перейти к работам" data-en="Skip to projects">Перейти к работам</a>
+<header class="app-header">
+  <div class="project-name"><b>IK</b>ivan_korolev_portfolio.prproj</div>
+  <nav class="workspace-tabs" role="tablist" aria-label="Рабочие пространства">
+    <button type="button" role="tab" id="tab-work" aria-controls="portfolio" aria-selected="true" data-tab="work" data-ru="Работы" data-en="Work">Работы</button>
+    <button type="button" role="tab" id="tab-contact" aria-controls="contacts" aria-selected="false" data-tab="contact" data-ru="Отзывы и контакты" data-en="Reviews &amp; contact" tabindex="-1">Отзывы и контакты</button>
+  </nav>
+<div class="lang-switch" aria-label="Язык / Language">
+      <button type="button" data-language="ru" aria-pressed="true">RU</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div></header>
+<main>
+  <aside class="project-panel panel" data-workspace="work">
+    <div class="panel-heading"><span class="panel-active" data-ru="Проект" data-en="Project">Проект</span></div>
+    <div class="project-content"><div>
+      <p class="role" data-profile-text="role" data-ru="Видеомонтажёр" data-en="Video editor">Видеомонтажёр</p>
+      <h1 class="name" data-profile-text="name" data-ru="Иван Королёв" data-en="Ivan Korolev">Иван Королёв</h1>
+      </div><p class="tagline" data-profile-text="tagline" data-ru="Девять лет в монтаже: подкасты, интервью, видео для YouTube." data-en="Nine years of video editing: podcasts, interviews, and YouTube videos.">Девять лет в монтаже: подкасты, интервью, видео для YouTube.</p><p class="about-copy" data-profile-text="about" data-ru="От исходников до финального мастера: монтаж, чистка звука, цветокоррекция и титры." data-en="From raw footage to the final master: editing, audio cleanup, color correction, and captions.">От исходников до финального мастера: монтаж, чистка звука, цветокоррекция и титры.</p><div class="about-actions">
+        <button class="btn-primary" type="button" data-info="resume">
+          <span data-ru="Скачать резюме" data-en="Download résumé">Скачать резюме</span>
+        </button>
+        <a class="btn-outline" data-contact="linkedin" href="https://www.linkedin.com/in/ivan--korolev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn-outline" data-contact="fiverr" href="https://www.fiverr.com/in_da_tresh" target="_blank" rel="noopener noreferrer">Fiverr</a>
+      </div></div>
+  </aside>
+<section id="portfolio" role="tabpanel" aria-labelledby="tab-work" data-workspace="work" class="monitor-section panel">
+    <div class="panel-heading">
+      <span class="panel-mark" aria-hidden="true"></span>
+      <span class="panel-active" data-ru="Программа" data-en="Program">Программа</span>
+      <span aria-hidden="true">/</span><span id="monitor-mode"></span>
+    </div>
+    <div class="monitor">
+      <div class="monitor-screen-wrap"><div class="monitor-screen" id="monitor-screen"></div></div>
+      <div class="monitor-info">
+        <span class="monitor-badge" id="monitor-badge"></span>
+        <h2 class="monitor-title" id="monitor-title"></h2>
+        <p class="monitor-note" id="monitor-note"></p>
+      </div>
+    </div>
+  </section>
+  <section data-workspace="work" class="timeline-section panel" aria-labelledby="timeline-title">
+    <div class="panel-heading timeline-heading">
+      <h2 id="timeline-title" class="panel-active" data-ru="Таймлайн · Работы" data-en="Timeline · Projects">Таймлайн · Работы</h2>
+      <div class="timeline-controls">
+        <p class="monitor-hint" data-ru="Выберите клип для просмотра" data-en="Select a clip to preview">Выберите клип для просмотра</p>
+        <button type="button" class="timeline-reset" disabled data-ru="Вернуть черновик" data-en="Back to draft">Вернуть черновик</button>
+      </div>
+    </div>
+    <p class="timeline-status" id="timeline-status" hidden data-ru="Не удалось загрузить список работ." data-en="Could not load the project list.">Не удалось загрузить список работ.</p>
+    <p class="timeline-status" id="timeline-local-status" hidden>
+      <span data-ru="При открытии файла напрямую список работ недоступен." data-en="Open the site through the local server to load the project list.">При открытии файла напрямую список работ недоступен.</span>
+      <a href="http://127.0.0.1:8765/?lang=ru" data-ru="Открыть сайт через локальный сервер" data-en="Open the local site">Открыть сайт через локальный сервер</a>
+    </p>
+    <div class="wrap" tabindex="0" role="region" aria-labelledby="timeline-title">
+      <div class="timeline-content">
+      <div class="ruler" aria-hidden="true">
+        <span class="ruler-spacer"></span>
+        <span class="ruler-ticks"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span><span>00:40</span><span>00:50</span><span>01:00</span><span>01:10</span><span>01:20</span></span>
+      </div>
+      <div class="ruler-bar-row" aria-hidden="true">
+        <span class="ruler-spacer"></span>
+        <span class="ruler-bar"></span>
+      </div>
+
+      <!-- V1: ИНТЕРВЬЮ И ПОДКАСТЫ -->
+      <div class="track" id="track-v1">
+        <div class="track-label"><span class="tk">V1</span><span class="sub" data-ru="Шоу и подкасты" data-en="Shows &amp; podcasts">Шоу и подкасты</span></div>
+        <div class="track-rail"></div>
+      </div>
+
+      <!-- V2: ЭССЕ -->
+      <div class="track" id="track-v2">
+        <div class="track-label"><span class="tk">V2</span><span class="sub" data-ru="Авторские видео" data-en="Creator videos">Авторские видео</span></div>
+        <div class="track-rail"></div>
+      </div>
+
+      <!-- V3: ТИКТОКИ/ШОРТСЫ -->
+      <div class="track" id="track-v3">
+        <div class="track-label"><span class="tk">V3</span><span class="sub" data-ru="Тиктоки/шортсы" data-en="TikToks/Shorts">Тиктоки/шортсы</span></div>
+        <div class="track-rail"></div>
+      </div>
+
+      <!-- A1: АУДИОПОДКАСТЫ -->
+      <div class="track" id="track-a1">
+        <div class="track-label"><span class="tk">A1</span><span class="sub" data-ru="Аудиоподкасты" data-en="Audio podcasts">Аудиоподкасты</span></div>
+        <div class="track-rail"></div>
+      </div>
+      </div>
+    </div>
+  </section>
+<section id="contacts" class="feedback-workspace" role="tabpanel" aria-labelledby="tab-contact" data-workspace="contact" hidden>
+  <section class="panel" aria-labelledby="feedback-monitor-heading">
+    <header class="panel-heading">
+      <span class="panel-mark" aria-hidden="true"></span>
+      <h2 id="feedback-monitor-heading" data-ru="Предпросмотр отзыва" data-en="Review preview">Предпросмотр отзыва</h2>
+    </header>
+    <div class="feedback-preview" aria-live="polite">
+      <article id="feedback-review-ed" class="review-card">
+        <span class="review-cover" aria-hidden="true"><img src="uploads/review-ed-bakapodcast.jpg" alt="" width="384" height="384"></span>
+        <h3 data-ru="Бака! Подкаст об аниме" data-en="The Baka!">Бака! Подкаст об аниме</h3>
+        <blockquote class="review-quote" data-ru="«Очень талантливый монтажёр. Работает самостоятельно и всегда сдаёт работу вовремя. Очень рекомендую!»" data-en="“Super talented editor, works independently and always delivers on time. Highly recommend!”">«Очень талантливый монтажёр. Работает самостоятельно и всегда сдаёт работу вовремя. Очень рекомендую!»</blockquote>
+        <div>
+          <p class="review-name" data-ru="Эд Царионов" data-en="Ed Tsarionov">Эд Царионов</p>
+          <a class="review-link" href="https://www.youtube.com/@bakapodcast" data-review-href-ru="https://www.youtube.com/@bakapodcast" data-review-href-en="https://www.youtube.com/@BakaEssays" target="_blank" rel="noopener noreferrer"><span data-ru="Канал на YouTube" data-en="YouTube channel">Канал на YouTube</span> ↗</a>
+        </div>
+      </article>
+      <article id="feedback-review-mikhail" class="review-card" data-review-color="teal" hidden>
+        <span class="review-cover" aria-hidden="true"><img src="uploads/podcast-2d-dedy.jpg" alt="" width="600" height="600"></span>
+        <h3 data-ru="2D Деды" data-en="2D Dedy">2D Деды</h3>
+        <blockquote class="review-quote" data-ru="«Иван, замечательный человек и большой мастер своего дела. Ни счесть ситуаций, за 4 года сотрудничества, когда он героически вытаскивал даже самые убитые записи. При этом всегда в срок и самом лучшем виде. О его креативности и авторском подходе я лично готов слагать легенды, на столько он &quot;с выдумкой&quot; и самоотдачей подходит к рабочему материалу. Он тот специалист, который может придать характер и изюминку любому проекту.»" data-en="“Ivan is a wonderful person and a true master of his craft. In four years of working together, I’ve lost count of the times he’s pulled even the roughest recordings back from the brink. He always delivers on time and to the highest standard. I could tell stories all day about his creativity and his distinctive approach. He brings imagination and dedication to everything he works on. He’s the kind of specialist who can give any project its own character and make it stand out.”">«Иван, замечательный человек и большой мастер своего дела. Ни счесть ситуаций, за 4 года сотрудничества, когда он героически вытаскивал даже самые убитые записи. При этом всегда в срок и самом лучшем виде. О его креативности и авторском подходе я лично готов слагать легенды, на столько он "с выдумкой" и самоотдачей подходит к рабочему материалу. Он тот специалист, который может придать характер и изюминку любому проекту.»</blockquote>
+        <div>
+          <p class="review-name" data-ru="Михаил Попов" data-en="Mikhail Popov">Михаил Попов</p>
+          <a class="review-link" href="https://2ddeds.mave.digital/" data-review-href-ru="https://2ddeds.mave.digital/" data-review-href-en="https://open.spotify.com/show/53v3MKhHKS1RnylGysbGDh" target="_blank" rel="noopener noreferrer"><span data-ru="Подкаст на Mave" data-en="Podcast on Spotify">Подкаст на Mave</span> ↗</a>
+        </div>
+      </article>
+      <article id="feedback-review-aleksei" class="review-card" data-review-color="violet" hidden>
+        <span class="review-cover" aria-hidden="true"><img src="uploads/review-aleksei-rolevka.jpg" alt="" width="384" height="384"></span>
+        <h3 data-ru="Ролевка" data-en="Rolevka">Ролевка</h3>
+        <blockquote class="review-quote" data-ru="«Ваня отличный специалист и работать с ним очень приятно. Хорошо справляется со следованием общему вижну проекта и не нужно давать большое количество мелких правок или двигать монтаж на ручном управлении. Несколько раз элегантно выходил из ситуаций когда у нас терялась часть исходников, маскируя наши потери хорошим монтажом. Работает с разными форматами записи и быстро адаптируется под изменяющиеся условия работы.»" data-en="“Vanya is an excellent editor and a pleasure to work with. He follows the project’s overall vision, so there’s no need for lots of small revisions or hands-on supervision of the edit. On several occasions when we lost some of the source footage, he found elegant ways to cover the gaps through editing. He works with different recording formats and adapts quickly as production conditions change.”">«Ваня отличный специалист и работать с ним очень приятно. Хорошо справляется со следованием общему вижну проекта и не нужно давать большое количество мелких правок или двигать монтаж на ручном управлении. Несколько раз элегантно выходил из ситуаций когда у нас терялась часть исходников, маскируя наши потери хорошим монтажом. Работает с разными форматами записи и быстро адаптируется под изменяющиеся условия работы.»</blockquote>
+        <div>
+          <p class="review-name" data-ru="Алексей Шабалин" data-en="Aleksei Shabalin">Алексей Шабалин</p>
+          <a class="review-link" href="https://www.youtube.com/@rolevcagame" target="_blank" rel="noopener noreferrer"><span data-ru="Канал на YouTube" data-en="YouTube channel">Канал на YouTube</span> ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="panel feedback-media-panel" aria-labelledby="feedback-files-heading">
+    <header class="panel-heading">
+      <h2 id="feedback-files-heading" data-ru="Медиафайлы" data-en="Media files">Медиафайлы</h2>
+    </header>
+    <div class="review-files">
+      <button type="button" class="review-file" aria-controls="feedback-review-ed" aria-pressed="true">
+        <span class="review-cover" aria-hidden="true"><img src="uploads/review-ed-bakapodcast.jpg" alt="" width="384" height="384"></span>
+        <strong data-ru="Бака! Подкаст об аниме" data-en="The Baka!">Бака! Подкаст об аниме</strong>
+        <small data-ru="Эд Царионов" data-en="Ed Tsarionov">Эд Царионов</small>
+      </button>
+      <button type="button" class="review-file" data-review-color="teal" aria-controls="feedback-review-mikhail" aria-pressed="false">
+        <span class="review-cover" aria-hidden="true"><img src="uploads/podcast-2d-dedy.jpg" alt="" width="600" height="600"></span>
+        <strong data-ru="2D Деды" data-en="2D Dedy">2D Деды</strong>
+        <small data-ru="Михаил Попов" data-en="Mikhail Popov">Михаил Попов</small>
+      </button>
+      <button type="button" class="review-file" data-review-color="violet" aria-controls="feedback-review-aleksei" aria-pressed="false">
+        <span class="review-cover" aria-hidden="true"><img src="uploads/review-aleksei-rolevka.jpg" alt="" width="384" height="384"></span>
+        <strong data-ru="Ролевка" data-en="Rolevka">Ролевка</strong>
+        <small data-ru="Алексей Шабалин" data-en="Aleksei Shabalin">Алексей Шабалин</small>
+      </button>
+    </div>
+  </section>
+  <section class="panel feedback-contact-panel" aria-labelledby="feedback-contact-heading">
+    <header class="panel-heading">
+      <h2 id="feedback-contact-heading" data-ru="Контакты" data-en="Contact">Контакты</h2>
+      <button type="button" class="compact-contact-toggle" aria-expanded="false" aria-controls="feedback-contact-details"
+              data-aria-ru="Контакты" data-aria-en="Contact" aria-label="Контакты"><span aria-hidden="true"></span></button>
+    </header>
+    <div class="feedback-contacts-body" id="feedback-contact-details">
+      <p data-profile-text="availability" data-ru="Открыт к постоянной роли или долгосрочному фрилансу." data-en="Open to a full-time role or long-term freelance work.">Открыт к постоянной роли или долгосрочному фрилансу.</p>
+      <button type="button" class="feedback-email" data-copy-email data-aria-ru="Скопировать адрес электронной почты" data-aria-en="Copy email address" aria-label="Скопировать адрес электронной почты">mr.ivankiss@gmail.com</button>
+      <div class="contact-secondary">
+        <a class="btn-outline" data-contact="telegram" href="https://t.me/in_da_tresh" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="btn-outline" data-contact="linkedin" href="https://www.linkedin.com/in/ivan--korolev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn-outline" data-contact="fiverr" href="https://www.fiverr.com/in_da_tresh" target="_blank" rel="noopener noreferrer">Fiverr</a>
+        <button type="button" class="btn-outline" data-info="resume"><span data-ru="Резюме" data-en="Résumé">Резюме</span><span data-resume-format=" · "> · DOCX</span></button>
+      </div>
+    </div>
+  </section>
+</section>
+</main>
+<div id="copy-notice" class="copy-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+<dialog id="media-dialog" class="media-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-inner">
+    <div class="dialog-top">
+      <p id="dialog-kicker"></p>
+      <button class="dialog-close" type="button" aria-label="Закрыть" data-aria-ru="Закрыть" data-aria-en="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg>
+      </button>
+    </div>
+    <h2 id="dialog-title"></h2>
+    <div id="player-slot"></div>
+    <p id="dialog-message"></p>
+    <a id="original-link" class="text-button" target="_blank" rel="noopener noreferrer" hidden>
+      <span data-ru="Открыть на платформе" data-en="Open on platform">Открыть на платформе</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"></path></svg>
+    </a>
+  </div>
+</dialog>
+
+<script id="portfolio-data" type="application/json">
+{
+  "profile": {
+    "email": "mr.ivankiss@gmail.com",
+    "resume": {
+      "ru": "",
+      "en": ""
+    }
+  },
+  "introVideo": "media/примеры_.mp4"
+}
+</script>
+
+<script defer>
+document.addEventListener('DOMContentLoaded', async function () {
+  // ---------- localize / embed helpers (portées du site précédent, testées) ----------
+  function localize(value, lang) {
+    if (typeof value === 'string') return value;
+    return (value && value[lang] && value[lang].trim()) || (value && value.ru && value.ru.trim()) || (value && value.en && value.en.trim()) || '';
+  }
+
+  function safeHttpUrl(raw) {
+    try {
+      var u = new URL(raw);
+      return ['https:', 'http:'].indexOf(u.protocol) !== -1 ? u.href : '';
+    } catch (e) { return ''; }
+  }
+
+  function toEmbedUrl(platform, rawUrl) {
+    var href = safeHttpUrl(rawUrl);
+    if (!href) return '';
+    var url = new URL(href);
+    var host = url.hostname.toLowerCase();
+
+    if (platform === 'youtube') {
+      var id = '';
+      if (host === 'youtu.be') {
+        id = url.pathname.slice(1);
+      } else if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'].indexOf(host) !== -1) {
+        var m = url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/);
+        id = url.searchParams.get('v') || (m ? m[1] : '') || '';
+      }
+      return /^[\w-]{11}$/.test(id) ? 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0' : '';
+    }
+
+    if (platform === 'vimeo' && ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].indexOf(host) !== -1) {
+      var match = url.pathname.match(/^\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?\/?$/);
+      if (!match) return '';
+      var h = url.searchParams.get('h') || match[2];
+      return 'https://player.vimeo.com/video/' + match[1] + '?autoplay=1' + (h ? '&h=' + encodeURIComponent(h) : '');
+    }
+
+    if (platform === 'vk' && ['vk.com', 'www.vk.com', 'vkvideo.ru', 'www.vkvideo.ru'].indexOf(host) !== -1) {
+      var watchMatch = url.pathname.match(/^\/video(-?\d+)_(\d+)$/);
+      if (watchMatch) {
+        var oid = watchMatch[1], id2 = watchMatch[2];
+        var hash = url.searchParams.get('hash');
+        var embed = new URL('https://vk.com/video_ext.php');
+        embed.searchParams.set('oid', oid);
+        embed.searchParams.set('id', id2);
+        if (hash) embed.searchParams.set('hash', hash);
+        embed.searchParams.set('autoplay', '1');
+        return embed.href;
+      }
+      if (url.pathname === '/video_ext.php') {
+        var oid2 = url.searchParams.get('oid');
+        var id3 = url.searchParams.get('id');
+        if (!/^-?\d+$/.test(oid2 || '') || !/^\d+$/.test(id3 || '')) return '';
+        var embed2 = new URL('https://' + host + '/video_ext.php');
+        ['oid', 'id', 'hash'].forEach(function (key) {
+          if (url.searchParams.has(key)) embed2.searchParams.set(key, url.searchParams.get(key));
+        });
+        embed2.searchParams.set('autoplay', '1');
+        return embed2.href;
+      }
+      return '';
+    }
+
+    return '';
+  }
+
+  var FORMAT_COLORS = {
+    show: 'var(--fmt-show-fill)',
+    'video-podcast': 'var(--fmt-video-podcast-fill)',
+    essay: 'var(--fmt-essay-fill)',
+    vlog: 'var(--fmt-vlog-fill)',
+    doc: 'var(--fmt-doc-fill)',
+    shorts: 'var(--fmt-shorts-fill)',
+    podcast: 'var(--fmt-podcast-fill)'
+  };
+
+  var workCategories = {
+    shows: { track: 'v1', color: 'video-podcast', format: { ru: 'Подкаст', en: 'Podcast' } },
+    creator: { track: 'v2', color: 'essay', format: { ru: 'Авторское видео', en: 'Creator video' } },
+    shorts: { track: 'v3', color: 'shorts', format: { ru: 'Шортс', en: 'Short' } },
+    audio: { track: 'a1', color: 'podcast', format: { ru: 'Аудиоподкаст', en: 'Audio podcast' } }
+  };
+  var extraCategories = new Map();
+  var videoFormats = {
+    show: { ru: 'Шоу', en: 'Show' },
+    'video-podcast': { ru: 'Подкаст', en: 'Podcast' },
+    essay: { ru: 'Эссе', en: 'Essay' },
+    vlog: { ru: 'Видеоблог', en: 'Vlog' },
+    doc: { ru: 'Документальный фильм', en: 'Documentary' }
+  };
+  var clips = new WeakMap();
+  var clipLengthSteps = [
+    { upTo: 30 * 60, units: 1 },
+    { upTo: 60 * 60, units: 1.5 },
+    { upTo: 120 * 60, units: 2 },
+    { upTo: Infinity, units: 2.5 }
+  ];
+
+  async function loadContent(path) {
+    if (location.protocol === 'file:') return null;
+    try {
+      var response = await fetch(path, { cache: 'no-cache' });
+      if (!response.ok) throw new Error(response.status);
+      return await response.json();
+    } catch (error) {
+      console.warn('Could not load ' + path, error);
+      return null;
+    }
+  }
+
+  function publicAsset(value) {
+    if (!value || typeof value !== 'string') return '';
+    var path = value.trim().replace(/^\/(?=(?:uploads|media)\/)/, '');
+    if (!path) return '';
+    try { return safeHttpUrl(new URL(path, document.baseURI).href); }
+    catch (error) { return ''; }
+  }
+
+  function translation(record, key) {
+    return { ru: record[key + '_ru'] || '', en: record[key + '_en'] || '' };
+  }
+
+  function applyTranslation(target, value) {
+    target.dataset.ru = value.ru;
+    target.dataset.en = value.en;
+  }
+
+  function applyProfile(profile, target) {
+    if (!profile) return;
+    document.querySelectorAll('[data-profile-text]').forEach(function (element) {
+      var value = translation(profile, element.dataset.profileText);
+      if (value.ru || value.en) applyTranslation(element, value);
+    });
+    if (profile.email) {
+      target.email = profile.email;
+      document.querySelector('[data-copy-email]').textContent = profile.email;
+    }
+    document.querySelectorAll('[data-contact]').forEach(function (link) {
+      var url = safeHttpUrl(profile[link.dataset.contact]);
+      link.hidden = !url;
+      if (url) link.href = url;
+    });
+    target.resume = { ru: publicAsset(profile.resume_ru), en: publicAsset(profile.resume_en) };
+  }
+
+  function viewsLabel(count, lang) {
+    var text = new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 1 }).format(count);
+    if (lang === 'en') return text + (count === 1 ? ' view' : ' views');
+    var forms = { one: 'просмотр', few: 'просмотра', many: 'просмотров' };
+    var form = count < 1000 ? new Intl.PluralRules('ru').select(count) : 'many';
+    return text + ' ' + forms[form];
+  }
+
+  function workList(content) {
+    return Array.isArray(content) ? content : content?.works;
+  }
+
+  function renderWorks(content) {
+    var works = workList(content);
+    if (!content || (works != null && !Array.isArray(works))) {
+      var statusId = location.protocol === 'file:' ? 'timeline-local-status' : 'timeline-status';
+      document.getElementById(statusId).hidden = false;
+      return;
+    }
+
+    (works || []).forEach(function (work) {
+      if (!work || work.hidden) return;
+      var extraCategory = extraCategories.get(work.category);
+      var category = extraCategory || (Object.hasOwn(workCategories, work.category) && workCategories[work.category]);
+      if (!category) return;
+      var href = safeHttpUrl(work.url);
+      if (!href) return;
+
+      var source = new URL(href);
+      var isTikTok = ['tiktok.com', 'www.tiktok.com', 'm.tiktok.com'].includes(source.hostname) &&
+        /\/video\/\d+/.test(source.pathname);
+      var platform = isTikTok ? 'tiktok' : ['youtube', 'vimeo', 'vk'].find(function (provider) {
+        return toEmbedUrl(provider, href);
+      });
+      var thumbnail = '';
+      if (platform === 'youtube') {
+        var embed = new URL(toEmbedUrl(platform, href));
+        var videoId = embed.pathname.split('/').pop();
+        thumbnail = 'https://img.youtube.com/vi/' + videoId + '/maxresdefault.jpg';
+      }
+
+      var shorts = category.track === 'v3';
+      var audio = category.track === 'a1';
+      var hasFormat = !extraCategory && !shorts && !audio && Object.hasOwn(videoFormats, work.format);
+      var format = hasFormat ? videoFormats[work.format] : category.format;
+      var formatClass = hasFormat ? work.format : category.color;
+      var title = translation(work, 'title');
+      var shortTitle = translation(work, 'short');
+      var label = { ...format };
+      var detail = { ru: '', en: '' };
+
+      if (shorts && Number.isInteger(work.views) && work.views >= 0) {
+        label = { ru: viewsLabel(work.views, 'ru'), en: viewsLabel(work.views, 'en') };
+        var platformName = { youtube: 'YouTube Shorts', tiktok: 'TikTok' }[platform];
+        detail = platformName
+          ? { ru: platformName + ' · ' + label.ru, en: platformName + ' · ' + label.en }
+          : label;
+      } else if (audio && work.source_language === 'ru') {
+        label.en += ' · RU';
+        detail.en = 'In Russian';
+      } else if (audio && work.source_language === 'en') {
+        label.ru += ' · EN';
+        detail.ru = 'На английском';
+      }
+
+      var item = {
+        title: title,
+        note: translation(work, 'description'),
+        detail: detail,
+        track: category.track,
+        format: format,
+        formatClass: formatClass,
+        embedUrl: href,
+        platform: platform,
+        poster: publicAsset(work.image),
+        thumbnail: thumbnail
+      };
+      var clip = document.createElement('div');
+      clip.className = 'clip ' + (shorts ? 'shorts' : 'fmt-' + formatClass);
+      clip.setAttribute('data-cms-work', '');
+      if (extraCategory) applyCategoryColor(clip, extraCategory.hex);
+      if (work.language === 'ru' || work.language === 'en') clip.dataset.lang = work.language;
+      if (audio && Number.isFinite(work.clip_width) && work.clip_width > 0) {
+        clip.style.setProperty('--clip-width', work.clip_width + 'px');
+      } else {
+        var duration = Number(work.duration_seconds) || 0;
+        var step = clipLengthSteps.find(function (step) { return duration <= step.upTo; });
+        clip.style.setProperty('--clip-width', 'calc(var(--clip-unit) * ' + step.units + ')');
+      }
+      clips.set(clip, item);
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'clip-btn';
+      button.dataset.ariaRu = localize(title, 'ru');
+      button.dataset.ariaEn = localize(title, 'en');
+      button.setAttribute('aria-pressed', 'false');
+      var body = document.createElement('span');
+      body.className = 'clip-body';
+      [
+        ['clip-short-title', { ru: shortTitle.ru || title.ru, en: shortTitle.en || title.en }],
+        ['clip-note', label]
+      ].forEach(function (field) {
+        var span = document.createElement('span');
+        span.className = field[0];
+        applyTranslation(span, field[1]);
+        body.appendChild(span);
+      });
+      button.appendChild(body);
+      clip.appendChild(button);
+      document.querySelector('#track-' + category.track + ' .track-rail').appendChild(clip);
+    });
+  }
+
+  function applyCategory(key, entry) {
+    if (!entry) return;
+    var track = document.getElementById('track-' + workCategories[key].track);
+    var title = translation(entry, 'title');
+    if (title.ru || title.en) applyTranslation(track.querySelector('.sub'), title);
+    applyCategoryColor(track, entry.color);
+  }
+
+  function applyCategoryColor(element, hex) {
+    if (typeof hex !== 'string' || !/^#[0-9a-f]{6}$/i.test(hex)) return;
+    var channels = hex.slice(1).match(/../g).map(function (channel) {
+      var rgb = parseInt(channel, 16) / 255;
+      return rgb <= 0.04045 ? rgb / 12.92 : Math.pow((rgb + 0.055) / 1.055, 2.4);
+    });
+    var luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    // At this luminance, black and white have the same contrast ratio.
+    element.style.setProperty('--category-foreground', luminance > 0.179 ? '#000' : '#fff');
+    element.style.setProperty('--category-color', hex);
+  }
+
+  var [profileContent, worksContent] = await Promise.all([
+    loadContent('content/profile.json'),
+    loadContent('content/works.json'),
+    ...Object.keys(workCategories).map(async function (key) {
+      applyCategory(key, await loadContent('content/categories/' + key + '.json'));
+    })
+  ]);
+  var works = workList(worksContent);
+  if (Array.isArray(works)) {
+    var categoryKeys = new Set(works.filter(function (work) {
+      return work && !work.hidden && typeof work.category === 'string' &&
+        /^[\p{L}\p{N}_-]+$/u.test(work.category) && !Object.hasOwn(workCategories, work.category);
+    }).map(function (work) { return work.category; }));
+    await Promise.all(Array.from(categoryKeys, async function (key) {
+      var entry = await loadContent('content/categories/' + encodeURIComponent(key) + '.json');
+      if (!entry) return;
+      var base = Object.values(workCategories).find(function (category) {
+        return category.track === entry.track;
+      }) || workCategories.shows;
+      var title = translation(entry, 'title');
+      extraCategories.set(key, {
+        ...base,
+        format: title.ru || title.en ? title : base.format,
+        hex: entry.color
+      });
+    }));
+  }
+  var data = JSON.parse(document.getElementById('portfolio-data').textContent);
+  applyProfile(profileContent, data.profile);
+  renderWorks(worksContent);
+
+  var currentLang = 'ru';
+  var selectedClip = null;
+  var thumbnailRequest = 0;
+  var monitorSection = document.getElementById('portfolio');
+  var monitorScreen = document.getElementById('monitor-screen');
+  var monitorScreenWrap = document.querySelector('.monitor-screen-wrap');
+  var monitorMode = document.getElementById('monitor-mode');
+  var monitorBadge = document.getElementById('monitor-badge');
+  var monitorTitle = document.getElementById('monitor-title');
+  var monitorNote = document.getElementById('monitor-note');
+  var timeline = document.querySelector('.timeline-section>.wrap');
+  var resetTimeline = document.querySelector('.timeline-reset');
+
+  var intro = document.createElement('video');
+  intro.preload = 'auto';
+  intro.loop = true;
+  intro.defaultMuted = true;
+  intro.muted = true;
+  intro.playsInline = true;
+  var introVideo = publicAsset(profileContent?.intro_video);
+  var introPoster = publicAsset(profileContent?.intro_poster);
+  if (introPoster) intro.poster = introPoster;
+  else if (!introVideo) intro.poster = data.introVideo.replace(/\.[^./]+$/, '.jpg');
+  intro.src = introVideo || data.introVideo;
+  var introShouldPlay = true;
+  var introControl = document.createElement('button');
+  introControl.className = 'intro-control';
+  introControl.type = 'button';
+  var introIcon = document.createElement('span');
+  introIcon.setAttribute('aria-hidden', 'true');
+  introControl.appendChild(introIcon);
+
+  var introStatus = document.createElement('p');
+  introStatus.className = 'monitor-status';
+  introStatus.setAttribute('role', 'status');
+  introStatus.hidden = true;
+
+  function updateIntroControls() {
+    var playing = !intro.paused;
+    var caption = playing
+      ? (currentLang === 'ru' ? 'Поставить черновик на паузу' : 'Pause draft')
+      : (currentLang === 'ru' ? 'Воспроизвести черновик' : 'Play draft');
+    introControl.toggleAttribute('data-playing', playing);
+    introControl.setAttribute('aria-label', caption);
+    introControl.title = caption;
+    introIcon.textContent = playing ? '⏸' : '▶';
+    introStatus.hidden = !intro.error;
+    introControl.hidden = !!intro.error;
+    if (intro.error) introStatus.textContent = currentLang === 'ru' ? 'Черновик недоступен' : 'Draft unavailable';
+  }
+
+  function playIntro() {
+    intro.play().catch(updateIntroControls);
+  }
+
+  ['play', 'pause', 'error'].forEach(function (event) {
+    intro.addEventListener(event, updateIntroControls);
+  });
+  introControl.addEventListener('click', function () {
+    introShouldPlay = intro.paused;
+    if (introShouldPlay) playIntro();
+    else intro.pause();
+  });
+
+  function setMonitorInfo(mode, badge, color, title, note) {
+    monitorMode.textContent = mode;
+    monitorBadge.textContent = badge;
+    monitorBadge.style.background = color;
+    monitorBadge.style.color = '';
+    monitorTitle.textContent = title;
+    monitorNote.textContent = note;
+  }
+
+  function renderIntroLabels() {
+    var ru = currentLang === 'ru';
+    setMonitorInfo(ru ? 'Черновой просмотр' : 'Draft preview', '', '',
+      ru ? 'Черновик' : 'Draft video', ru ? 'Без звука · по кругу' : 'Muted · loop');
+    updateIntroControls();
+  }
+
+  function renderIntro() {
+    renderIntroLabels();
+    monitorScreen.replaceChildren(intro, introControl, introStatus);
+    if (introShouldPlay) playIntro();
+  }
+
+  function renderClipInfo(clip) {
+    var mode = currentLang === 'ru' ? 'Выбранная работа' : 'Selected project';
+    var item = clips.get(clip);
+    var clipStyle = getComputedStyle(clip);
+    var categoryColor = clipStyle.getPropertyValue('--category-color');
+    var note = [item.detail[currentLang], localize(item.note, currentLang)].filter(Boolean).join(' · ');
+    setMonitorInfo(mode, localize(item.format, currentLang), categoryColor || FORMAT_COLORS[item.formatClass],
+      localize(item.title, currentLang), note);
+    if (categoryColor) monitorBadge.style.color = clipStyle.getPropertyValue('--category-foreground');
+  }
+
+  function loadMonitorThumbnail(item, request) {
+    if (!item.thumbnail) return;
+    var variants = [item.thumbnail];
+    if (item.platform === 'youtube') {
+      variants = variants.concat(['sddefault.jpg', 'hqdefault.jpg'].map(function (size) {
+        return item.thumbnail.replace(/[^/]+$/, size);
+      }));
+    }
+    function tryVariant(index) {
+      if (request !== thumbnailRequest || index >= variants.length) return;
+      var image = new Image();
+      image.onload = function () {
+        if (request !== thumbnailRequest) return;
+        // YouTube may return a small placeholder with HTTP 200.
+        if (image.naturalWidth < 480) { tryVariant(index + 1); return; }
+        showMonitorPoster(variants[index]);
+      };
+      image.onerror = function () { tryVariant(index + 1); };
+      image.src = variants[index];
+    }
+    tryVariant(0);
+  }
+
+  function playMonitorItem(item, autoplay = true) {
+    ++thumbnailRequest;
+    var embedUrl = toEmbedUrl(item.platform, item.embedUrl);
+    if (!embedUrl) {
+      var href = safeHttpUrl(item.embedUrl);
+      var pathname = href ? new URL(href).pathname : '';
+      var audio = /\.(mp3|m4a|aac|wav|ogg|opus|flac)$/i.test(pathname);
+      if (audio || /\.(mp4|webm|ogv|m4v)$/i.test(pathname)) {
+        var player = document.createElement(audio ? 'audio' : 'video');
+        player.controls = true;
+        player.autoplay = autoplay;
+        player.src = href;
+        if (audio && item.track === 'a1') {
+          renderPodcastPreview(item, player);
+        } else if (audio) {
+          var surface = document.createElement('div');
+          surface.className = 'monitor-audio';
+          surface.appendChild(player);
+          monitorScreen.replaceChildren(surface);
+          showMonitorPoster(item.poster);
+        } else {
+          player.playsInline = true;
+          if (item.poster) player.poster = item.poster;
+          monitorScreen.replaceChildren(player);
+        }
+      } else if (href) {
+        var ru = currentLang === 'ru';
+        if (item.track === 'a1') {
+          renderPodcastPreview(item, mediaLink(href, ru ? 'Слушать подкаст ↗' : 'Listen to the podcast ↗'));
+        } else {
+          renderMediaLink(href, ru ? 'Открыть на платформе ↗' : 'Open on platform ↗');
+          showMonitorPoster(item.poster);
+        }
+      } else {
+        var message = document.createElement('p');
+        message.className = 'monitor-status';
+        message.textContent = currentLang === 'ru' ? 'Видео недоступно' : 'Video unavailable';
+        monitorScreen.replaceChildren(message);
+      }
+      return;
+    }
+
+    var iframe = document.createElement('iframe');
+    iframe.title = localize(item.title, currentLang);
+    iframe.src = embedUrl;
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    monitorScreen.replaceChildren(iframe);
+    if (item.poster) {
+      var cover = new Image();
+      cover.alt = '';
+      cover.className = 'loading-cover';
+      cover.src = item.poster;
+      monitorScreen.appendChild(cover);
+      iframe.addEventListener('load', function () { cover.remove(); }, { once: true });
+    }
+  }
+
+  function showMonitorPoster(poster) {
+    if (poster) monitorScreen.style.setProperty('--monitor-poster', 'url("' + poster + '")');
+  }
+
+  function renderPodcastPreview(item, control) {
+    var panel = document.createElement('div');
+    panel.className = 'podcast-preview';
+    var color = getComputedStyle(selectedClip).getPropertyValue('--category-color');
+    if (color) panel.style.setProperty('--podcast-color', color);
+
+    var art = document.createElement('div');
+    art.className = 'podcast-art';
+    art.setAttribute('aria-hidden', 'true');
+    if (item.poster) {
+      var cover = new Image();
+      cover.alt = '';
+      cover.addEventListener('error', function () { cover.remove(); }, { once: true });
+      cover.src = item.poster;
+      art.appendChild(cover);
+    }
+
+    var info = document.createElement('div');
+    info.className = 'podcast-info';
+    var title = document.createElement('h2');
+    title.textContent = localize(item.title, currentLang);
+    info.append(title, control);
+    panel.append(art, info);
+    monitorScreen.replaceChildren(panel);
+  }
+
+  function mediaLink(href, label) {
+    var link = document.createElement('a');
+    link.className = 'btn-outline';
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    return link;
+  }
+
+  function renderMediaLink(href, label) {
+    var panel = document.createElement('div');
+    panel.className = 'monitor-audio';
+    panel.appendChild(mediaLink(href, label));
+    monitorScreen.replaceChildren(panel);
+  }
+
+  function renderMonitor(autoplay) {
+    ++thumbnailRequest;
+    intro.pause();
+    monitorScreen.replaceChildren();
+    monitorScreen.style.removeProperty('--monitor-poster');
+    var item = selectedClip ? clips.get(selectedClip) : null;
+    monitorScreenWrap.classList.toggle('vertical', item?.track === 'v3');
+    if (document.body.dataset.workspace !== 'work') return;
+    if (!selectedClip) {
+      renderIntro();
+      return;
+    }
+
+    renderClipInfo(selectedClip);
+    if (item.platform === 'tiktok') {
+      showMonitorPoster(item.poster);
+      renderMediaLink(item.embedUrl, currentLang === 'ru' ? 'Открыть в TikTok ↗' : 'Open in TikTok ↗');
+      return;
+    }
+    if (autoplay || (item.track === 'a1' && !item.platform)) {
+      playMonitorItem(item, autoplay);
+      return;
+    }
+    if (item.poster) showMonitorPoster(item.poster);
+    else loadMonitorThumbnail(item, thumbnailRequest);
+
+    var play = document.createElement('button');
+    play.className = 'monitor-play';
+    play.type = 'button';
+    play.setAttribute('aria-label', currentLang === 'ru' ? 'Смотреть' : 'Play');
+    var icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '▶';
+    play.appendChild(icon);
+    play.addEventListener('click', function () { playMonitorItem(item); });
+    monitorScreen.appendChild(play);
+  }
+
+  function selectClip(clip) {
+    if (selectedClip) {
+      selectedClip.classList.remove('selected');
+      selectedClip.querySelector('.clip-btn').setAttribute('aria-pressed', 'false');
+    }
+    selectedClip = clip;
+    resetTimeline.disabled = !clip;
+    if (clip) {
+      clip.classList.add('selected');
+      clip.querySelector('.clip-btn').setAttribute('aria-pressed', 'true');
+    } else {
+      introShouldPlay = true;
+    }
+    renderMonitor(!!clip);
+  }
+
+  function revealMonitor() {
+    var viewport = monitorSection.parentElement.getBoundingClientRect();
+    var screen = monitorScreen.getBoundingClientRect();
+    if (screen.top < viewport.top || screen.bottom > viewport.bottom) {
+      monitorSection.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  timeline.addEventListener('click', function (event) {
+    var clip = event.target.closest('.clip');
+    if (clip) {
+      if (clip !== selectedClip || !monitorScreen.querySelector('iframe')) selectClip(clip);
+    } else if (selectedClip) {
+      selectClip(null);
+    } else {
+      return;
+    }
+    revealMonitor();
+  });
+  resetTimeline.addEventListener('click', function () {
+    selectClip(null);
+    revealMonitor();
+    introControl.focus({ preventScroll: true });
+  });
+
+  // ---------- Контакты и резюме ----------
+  var dialog = document.getElementById('media-dialog');
+  var playerSlot = document.getElementById('player-slot');
+  var dialogTitle = document.getElementById('dialog-title');
+  var dialogKicker = document.getElementById('dialog-kicker');
+  var dialogMessage = document.getElementById('dialog-message');
+  var originalLink = document.getElementById('original-link');
+  var lastTrigger = null;
+
+  var infoMessages = {
+    resume: {
+      title: { ru: 'Резюме', en: 'Résumé' },
+      text: { ru: 'Резюме на русском пока не добавлено.', en: 'The English résumé has not been added yet.' }
+    }
+  };
+
+  var copyNotice = document.getElementById('copy-notice');
+  var copyNoticeTimer;
+  function showCopyNotice(success) {
+    clearTimeout(copyNoticeTimer);
+    copyNotice.dataset.ru = success ? 'Почта скопирована' : 'Не удалось скопировать. Выделите и скопируйте адрес вручную.';
+    copyNotice.dataset.en = success ? 'Email copied' : 'Could not copy. Select and copy the address manually.';
+    copyNotice.textContent = copyNotice.dataset[currentLang];
+    copyNotice.hidden = false;
+    copyNoticeTimer = setTimeout(function () { copyNotice.hidden = true; }, success ? 3000 : 6000);
+  }
+
+  function copyEmailFallback() {
+    var focused = document.activeElement;
+    var field = document.createElement('textarea');
+    field.value = data.profile.email;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(field);
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } finally {
+      field.remove();
+      if (focused) focused.focus({ preventScroll: true });
+    }
+  }
+
+  document.querySelectorAll('[data-copy-email]').forEach(function (button) {
+    button.addEventListener('click', async function () {
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) {
+          showCopyNotice(copyEmailFallback());
+          return;
+        }
+        await navigator.clipboard.writeText(data.profile.email);
+        showCopyNotice(true);
+      } catch (error) {
+        try { showCopyNotice(copyEmailFallback()); }
+        catch (fallbackError) { showCopyNotice(false); }
+      }
+    });
+  });
+
+  function openDialog(trigger) {
+    lastTrigger = trigger;
+    dialog.showModal();
+    document.body.classList.add('dialog-open');
+  }
+  function resetDialog() {
+    playerSlot.replaceChildren();
+    playerSlot.className = '';
+    originalLink.hidden = true;
+    originalLink.removeAttribute('href');
+  }
+
+  document.querySelectorAll('[data-info]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var resume = data.profile.resume[currentLang];
+      if (el.dataset.info === 'resume' && resume) {
+        var download = document.createElement('a');
+        download.href = resume;
+        download.download = '';
+        document.body.appendChild(download);
+        download.click();
+        download.remove();
+        return;
+      }
+      var info = infoMessages[el.dataset.info];
+      if (!info) return;
+      resetDialog();
+      dialogTitle.textContent = localize(info.title, currentLang);
+      dialogMessage.textContent = localize(info.text, currentLang);
+      dialogKicker.textContent = currentLang === 'ru' ? 'Иван Королёв' : 'Ivan Korolev';
+      openDialog(el);
+    });
+  });
+
+  dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) {
+      var rect = dialog.getBoundingClientRect();
+      var outside = e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+      if (outside) dialog.close();
+    }
+  });
+  dialog.addEventListener('close', function () {
+    resetDialog();
+    document.body.classList.remove('dialog-open');
+    if (lastTrigger) lastTrigger.focus();
+  });
+
+  // ---------- Язык ----------
+  function languageFromUrl() {
+    var lang = new URL(window.location.href).searchParams.get('lang');
+    return lang === 'ru' || lang === 'en' ? lang : null;
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'ru';
+    document.documentElement.lang = currentLang;
+    if (location.protocol === 'file:') {
+      var previewLink = document.querySelector('#timeline-local-status a');
+      var previewUrl = new URL(previewLink.href);
+      previewUrl.searchParams.set('lang', currentLang);
+      previewLink.href = previewUrl.href;
+    }
+
+    document.querySelectorAll('[data-ru]').forEach(function (el) {
+      el.textContent = el.dataset[currentLang] || el.dataset.ru || el.dataset.en;
+    });
+    document.querySelectorAll('[data-review-href-ru]').forEach(function (link) {
+      link.href = currentLang === 'ru' ? link.dataset.reviewHrefRu : link.dataset.reviewHrefEn;
+    });
+    var resume = data.profile.resume[currentLang];
+    var resumeExtension = resume ? new URL(resume).pathname.match(/\.([a-z0-9]+)$/i)?.[1] : '';
+    document.querySelectorAll('[data-resume-format]').forEach(function (label) {
+      label.hidden = !resumeExtension;
+      label.textContent = resumeExtension ? label.dataset.resumeFormat + resumeExtension.toUpperCase() : '';
+    });
+    document.querySelectorAll('[data-aria-ru]').forEach(function (el) {
+      el.setAttribute('aria-label', el.dataset[currentLang === 'ru' ? 'ariaRu' : 'ariaEn']);
+    });
+    document.querySelectorAll('[data-language]').forEach(function (el) {
+      el.setAttribute('aria-pressed', String(el.dataset.language === currentLang));
+    });
+    document.querySelectorAll('.clip-btn').forEach(function (button) {
+      button.title = button.getAttribute('aria-label') || button.textContent.trim();
+    });
+
+    document.querySelectorAll('.clip[data-lang]').forEach(function (el) {
+      el.hidden = el.dataset.lang !== currentLang;
+    });
+
+    // спрятать дорожку целиком, если для активного языка в ней нет клипов
+    document.querySelectorAll('.track').forEach(function (track) {
+      track.hidden = !track.querySelector('.clip:not([hidden])');
+    });
+
+    if (selectedClip && selectedClip.hidden) {
+      selectClip(null);
+      timeline.scrollLeft = 0;
+    } else if (document.body.dataset.workspace === 'work') {
+      var player = monitorScreen.querySelector('iframe');
+      if (player && selectedClip) {
+        renderClipInfo(selectedClip);
+        player.title = localize(clips.get(selectedClip).title, currentLang);
+      } else if (!selectedClip && intro.isConnected) {
+        renderIntroLabels();
+      } else {
+        renderMonitor(false);
+      }
+    }
+
+    var profileName = document.querySelector('[data-profile-text="name"]').textContent;
+    var profileRole = document.querySelector('[data-profile-text="role"]').textContent;
+    document.title = profileName + ' — ' + profileRole[0].toLowerCase() + profileRole.slice(1);
+    document.querySelector('meta[name="description"]').content =
+      document.querySelector('[data-profile-text="tagline"]').textContent;
+
+    try { localStorage.setItem('portfolio-language', currentLang); } catch (e) {}
+    var address = new URL(window.location.href);
+    address.searchParams.set('lang', currentLang);
+    try { window.history.replaceState(null, '', address.href); } catch (e) {}
+  }
+
+  document.querySelectorAll('[data-language]').forEach(function (el) {
+    el.addEventListener('click', function () { setLanguage(el.dataset.language); });
+  });
+
+
+  var compactContactToggle = document.querySelector('.compact-contact-toggle');
+  compactContactToggle.addEventListener('click', function () {
+    var open = compactContactToggle.getAttribute('aria-expanded') === 'true';
+    compactContactToggle.setAttribute('aria-expanded', String(!open));
+  });
+  document.getElementById('contacts').addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && compactContactToggle.getAttribute('aria-expanded') === 'true' && compactContactToggle.offsetWidth) {
+      compactContactToggle.setAttribute('aria-expanded', 'false');
+      compactContactToggle.focus();
+    }
+  });
+
+  var reviewFiles = document.querySelectorAll('.review-file');
+  reviewFiles.forEach(function (file) {
+    file.addEventListener('click', function () {
+      compactContactToggle.setAttribute('aria-expanded', 'false');
+      if (file.getAttribute('aria-pressed') === 'true') return;
+      reviewFiles.forEach(function (candidate) {
+        var selected = candidate === file;
+        candidate.setAttribute('aria-pressed', String(selected));
+        document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected;
+      });
+    });
+  });
+
+  function switchWorkspace(name) {
+    document.body.dataset.workspace = name;
+    document.querySelectorAll('[data-workspace]:not(body)').forEach(function (panel) {
+      panel.hidden = panel.dataset.workspace !== name;
+    });
+    document.querySelectorAll('[data-tab]').forEach(function (tab) {
+      var selected = tab.dataset.tab === name;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    renderMonitor(false);
+  }
+  var workspaceTabs = Array.from(document.querySelectorAll('[data-tab]'));
+  workspaceTabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { switchWorkspace(tab.dataset.tab); });
+    tab.addEventListener('keydown', function (event) {
+      var next;
+      if (event.key === 'ArrowRight') next = (index + 1) % workspaceTabs.length;
+      if (event.key === 'ArrowLeft') next = (index + workspaceTabs.length - 1) % workspaceTabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = workspaceTabs.length - 1;
+      if (next === undefined) return;
+      event.preventDefault();
+      workspaceTabs[next].click();
+      workspaceTabs[next].focus();
+    });
+  });
+
+  // ---------- Первичная отрисовка ----------
+  var initialLanguage = languageFromUrl();
+  if (!initialLanguage) {
+    try { initialLanguage = localStorage.getItem('portfolio-language'); } catch (e) {}
+  }
+  setLanguage(initialLanguage || 'ru');
+
+  window.addEventListener('popstate', function () {
+    setLanguage(languageFromUrl() || currentLang);
+  });
+
+  document.querySelectorAll('img').forEach(function (img) {
+    img.addEventListener('error', function () { img.style.opacity = '0'; });
+  });
+});
+</script>
+</body>
+</html>

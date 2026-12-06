@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.4.0/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: mrivankiss-a11y/portfolio_ivan_korolev_001
+  branch: main
+  auth_methods: [token]
+  # OAuth: set base_url to the deployed Sveltia CMS Authenticator and use [oauth].
+
+locale: ru
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: portfolio
+    label: Работы
+    label_singular: Работа
+    file: content/works.json
+    identifier_field: title_ru
+    summary: '{{short_ru}}'
+    thumbnail: image
+    view_filters:
+      - { label: Только EN, field: language, eq: en }
+      - { label: Только RU, field: language, eq: ru }
+      - { label: Обе версии, field: language, not_in: [ru, en] }
+    fields:
+      - name: category
+        label: Категория
+        widget: relation
+        collection: categories
+        value_field: '{{slug}}'
+        display_fields: [title_ru]
+        search_fields: [title_ru, title_en]
+        default: shows
+      - name: language
+        label: Версия сайта
+        widget: select
+        required: false
+        default: both
+        options:
+          - { label: Обе, value: both }
+          - { label: Только RU, value: ru }
+          - { label: Только EN, value: en }
+      - { name: hidden, label: Скрыть на сайте, widget: boolean, default: false, required: false }
+      - { name: url, label: Ссылка на видео или аудио, widget: string, pattern: ['^https?://[^ ]+$', 'Укажите полную ссылку, начиная с https://'] }
+      - { name: image, label: Обложка для монитора, widget: image, required: false }
+      - { name: title_ru, label: Полное название · RU, widget: string }
+      - { name: title_en, label: Полное название · EN, widget: string }
+      - { name: short_ru, label: Название в клипе · RU, widget: string }
+      - { name: short_en, label: Название в клипе · EN, widget: string }
+      - { name: description_ru, label: Описание · RU, widget: text, required: false }
+      - { name: description_en, label: Описание · EN, widget: text, required: false }
+      - name: format
+        label: Формат длинного видео
+        widget: select
+        required: false
+        hint: Пустое поле использует подпись по категории.
+        options:
+          - { label: Подкаст, value: video-podcast }
+          - { label: Шоу, value: show }
+          - { label: Эссе, value: essay }
+          - { label: Видеоблог, value: vlog }
+          - { label: Документальный фильм, value: doc }
+      - { name: views, label: Просмотры шортса, widget: number, value_type: int, min: 0, required: false }
+      - name: source_language
+        label: Язык аудиоподкаста
+        widget: select
+        required: false
+        options:
+          - { label: Русский, value: ru }
+          - { label: Английский, value: en }
+      - { name: duration_seconds, widget: hidden, required: false }
+      - { name: clip_width, widget: hidden, required: false }
+
+  - name: categories
+    label: Категории и цвета
+    label_singular: Категория
+    folder: content/categories
+    format: json
+    identifier_field: title_ru
+    create: true
+    delete: false
+    duplicate: false
+    slug:
+      editable: false
+    fields:
+      - { name: title_ru, label: Название категории · RU, widget: string }
+      - { name: title_en, label: Название категории · EN, widget: string }
+      - name: track
+        label: Дорожка для новой категории
+        widget: select
+        required: false
+        hint: Для четырёх исходных категорий дорожки закреплены. Новая категория без выбранной дорожки попадает на V1.
+        options:
+          - { label: V1 · Интервью и подкасты, value: v1 }
+          - { label: V2 · Эссе и документалки, value: v2 }
+          - { label: V3 · Тиктоки и шортсы, value: v3 }
+          - { label: A1 · Аудиоподкасты, value: a1 }
+      - name: color
+        label: Цвет клипов
+        widget: color
+        allowInput: true
+        required: false
+        hint: Цвет применяется ко всем клипам этой категории. Пустое поле возвращает исходные цвета.
+
+  - name: site
+    label: Тексты и контакты
+    files:
+      - name: profile
+        label: Профиль, ссылки и резюме
+        file: content/profile.json
+        fields:
+          - name: intro_video
+            label: Стартовое видео (MP4)
+            hint: Воспроизводится без звука по кругу, пока на таймлайне не выбран клип.
+            widget: file
+            required: false
+            accept: .mp4
+            media_folder: /media
+            public_folder: /media
+          - name: intro_poster
+            label: Стоп-кадр стартового видео
+            hint: Показывается до начала воспроизведения. При замене видео обновите или уберите прежний стоп-кадр.
+            widget: image
+            required: false
+            media_folder: /media
+            public_folder: /media
+          - { name: name_ru, label: Имя · RU, widget: string }
+          - { name: name_en, label: Имя · EN, widget: string }
+          - { name: role_ru, label: Специализация · RU, widget: string }
+          - { name: role_en, label: Специализация · EN, widget: string }
+          - { name: tagline_ru, label: Коротко о себе · RU, widget: text }
+          - { name: tagline_en, label: Коротко о себе · EN, widget: text }
+          - { name: about_ru, label: Опыт и услуги · RU, widget: text }
+          - { name: about_en, label: Опыт и услуги · EN, widget: text }
+          - { name: availability_ru, label: Текст в разделе контактов · RU, widget: text }
+          - { name: availability_en, label: Текст в разделе контактов · EN, widget: text }
+          - { name: email, label: Почта для копирования, widget: string, pattern: ['^[^@ ]+@[^@ ]+\.[^@ ]+$', 'Укажите адрес электронной почты'] }
+          - { name: telegram, label: Telegram, widget: string, required: false, pattern: ['^https?://[^ ]+$', 'Укажите полную ссылку'] }
+          - { name: linkedin, label: LinkedIn, widget: string, required: false, pattern: ['^https?://[^ ]+$', 'Укажите полную ссылку'] }
+          - { name: fiverr, label: Fiverr, widget: string, required: false, pattern: ['^https?://[^ ]+$', 'Укажите полную ссылку'] }
+          - { name: resume_ru, label: Резюме RU (DOCX), widget: file, required: false }
+          - { name: resume_en, label: Резюме EN (DOCX), widget: file, required: false }
