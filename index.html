@@ -363,9 +363,11 @@ body[data-workspace="contact"] main{display:block}
   }
   .review-card h3,.review-card blockquote,.review-card>div{grid-column:2}
   .review-file .review-cover{height:clamp(46px,10dvh,126px)}
-  @container(max-width:230px){
-    .review-files{grid-template-columns:minmax(0,1fr)}
-    .review-file .review-cover{height:clamp(46px,9dvh,86px)}
+  @media(min-height:801px){
+    @container(max-width:230px){
+      .review-files{grid-template-columns:minmax(0,1fr)}
+      .review-file .review-cover{height:clamp(46px,9dvh,86px)}
+    }
   }
   .feedback-contacts-body{padding-block:clamp(12px,2.5dvh,24px);gap:8px 20px}
 }
@@ -558,6 +560,15 @@ body[data-workspace="contact"] main{display:block}
           <a class="review-link" href="https://www.youtube.com/@rolevcagame" target="_blank" rel="noopener noreferrer"><span data-ru="Канал на YouTube" data-en="YouTube channel">YouTube channel</span> ↗</a>
         </div>
       </article>
+      <article id="feedback-review-andrey" class="review-card" data-review-color="blue" hidden>
+        <span class="review-cover" aria-hidden="true"><img src="uploads/review-andrey-noh2please.jpg" alt="" width="384" height="384"></span>
+        <h3 data-ru="Пожалуйста, без водорода" data-en="Please, No Hydrogen">Please, No Hydrogen</h3>
+        <blockquote class="review-quote" data-ru="«Ваня — потрясающий специалист, с которым одно удовольствие работать. И дело не только с скорости и качестве монтажа, но и в его вовлечённости в процесс. Ваня всегда подскажет как подготовиться к технически сложной записи, поможет с поиском иллюстраций для видеоподкаста или сам предложит изменения, которые сделают итоговый материал еще лучше. С удовольствием рекомендую Ваню всем, кто ищет не просто хорошего монтажёра, а настоящего партнёра в работе над своим проектом!»" data-en="“Ivan is an outstanding professional and an absolute pleasure to work with. It's not just the speed and quality of his editing that make him stand out, but also how genuinely invested he is in the process. Ivan is always ready to offer advice on how to prepare for a technically challenging recording, help source visuals for a video podcast, or suggest improvements that make the final result even better. I wholeheartedly recommend Ivan to anyone looking for not just a great editor, but a true creative partner for their project!”">“Ivan is an outstanding professional and an absolute pleasure to work with. It's not just the speed and quality of his editing that make him stand out, but also how genuinely invested he is in the process. Ivan is always ready to offer advice on how to prepare for a technically challenging recording, help source visuals for a video podcast, or suggest improvements that make the final result even better. I wholeheartedly recommend Ivan to anyone looking for not just a great editor, but a true creative partner for their project!”</blockquote>
+        <div>
+          <p class="review-name" data-ru="Андрей Гущин" data-en="Andrey Gushchin">Andrey Gushchin</p>
+          <a class="review-link" href="https://www.youtube.com/@NoH2Please" target="_blank" rel="noopener noreferrer"><span data-ru="Канал на YouTube" data-en="YouTube channel">YouTube channel</span> ↗</a>
+        </div>
+      </article>
     </div>
   </section>
   <section class="panel feedback-media-panel" aria-labelledby="feedback-files-heading">
@@ -579,6 +590,11 @@ body[data-workspace="contact"] main{display:block}
         <span class="review-cover" aria-hidden="true"><img src="uploads/review-aleksei-rolevka.jpg" alt="" width="384" height="384"></span>
         <strong data-ru="Ролевка" data-en="Rolevka">Rolevka</strong>
         <small data-ru="Алексей Шабалин" data-en="Aleksei Shabalin">Aleksei Shabalin</small>
+      </button>
+      <button type="button" class="review-file" data-review-color="blue" aria-controls="feedback-review-andrey" aria-pressed="false">
+        <span class="review-cover" aria-hidden="true"><img src="uploads/review-andrey-noh2please.jpg" alt="" width="384" height="384"></span>
+        <strong data-ru="Пожалуйста, без водорода" data-en="Please, No Hydrogen">Please, No Hydrogen</strong>
+        <small data-ru="Андрей Гущин" data-en="Andrey Gushchin">Andrey Gushchin</small>
       </button>
     </div>
   </section>
